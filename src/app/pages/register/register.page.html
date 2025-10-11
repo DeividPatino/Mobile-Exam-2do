@@ -2,6 +2,9 @@
   <ion-toolbar color="primary">
     <ion-title *ngIf="step === 1">Mi Información</ion-title>
     <ion-title *ngIf="step === 2">Genero</ion-title>
+    <ion-title *ngIf="step === 3">Fecha de Nacimiento</ion-title>
+    <ion-title *ngIf="step === 4">Pasiones</ion-title>
+    <ion-title *ngIf="step === 5">Cargar Fotos</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -57,4 +60,45 @@
       Continuar
     </ion-button>
   </div>
+
+  <!-- Paso 3: Fecha de Nacimiento -->
+<div *ngIf="step === 3">
+  <ion-item>
+    <ion-label position="floating">Fecha de nacimiento</ion-label>
+    <ion-input type="text" [(ngModel)]="birthdate" (blur)="validateAge()" placeholder="YYYY-MM-DD" inputmode="numeric" pattern="\d{4}-\d{2}-\d{2}" required></ion-input>
+  </ion-item>
+  <ion-button expand="full" (click)="onContinue()">
+    Continuar
+  </ion-button>
+</div>
+
+
+<!-- Paso 4: Pasiones -->
+<div *ngIf="step === 4">
+  <ion-item>
+    <ion-label>Selecciona tus pasiones</ion-label>
+    <ion-select [(ngModel)]="selectedPassions" multiple="true">
+      <ion-select-option value="Harry Potter">Harry Potter</ion-select-option>
+      <ion-select-option value="Música">Música</ion-select-option>
+      <ion-select-option value="Videojuegos">Videojuegos</ion-select-option>
+      <ion-select-option value="Cerveza">Cerveza</ion-select-option>
+      <!-- Agregar más pasiones aquí -->
+    </ion-select>
+  </ion-item>
+  <ion-button expand="full" (click)="onContinue()">
+    Continuar
+  </ion-button>
+</div>
+
+<!-- Paso 5: Cargar fotos -->
+<div *ngIf="step === 5">
+  <ion-item>
+    <ion-label>Cargar imágenes</ion-label>
+    <ion-input type="file" (change)="onFileChange($event)" multiple></ion-input>
+  </ion-item>
+  <ion-button expand="full" (click)="onContinue()">
+    Finalizar
+  </ion-button>
+</div>
+
 </ion-content>

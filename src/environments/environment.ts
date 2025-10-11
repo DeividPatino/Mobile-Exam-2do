@@ -3,7 +3,15 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  firebase: {
+    apiKey: "AIzaSyASh_mUz8-M0indd6_qOfKHU4Xy88K_gG0",
+    authDomain: "tinderapp-92cda.firebaseapp.com",
+    projectId: "tinderapp-92cda",
+    storageBucket: "tinderapp-92cda.firebasestorage.app",
+    messagingSenderId: "1019388181681",
+    appId: "1:1019388181681:web:70c6372924113382243690"
+  }
 };
 
 /*
