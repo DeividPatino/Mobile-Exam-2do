@@ -1,0 +1,26 @@
+.logo {
+	width: 72px;
+	height: 72px;
+}
+.title {
+	font-size: 32px;
+	font-weight: 800;
+	margin-top: 12px;
+}
+.subtitle {
+	color: var(--ion-color-medium);
+	margin-bottom: 16px;
+}
+.rules {
+	display: grid;
+	gap: 16px;
+	margin: 16px 0 32px;
+}
+.rule { display: flex; gap: 12px; align-items: flex-start; }
+.rule-title { font-weight: 700; }
+.rule-desc { color: var(--ion-color-medium); font-size: 14px; }
+
+.agree {
+	--background: linear-gradient(90deg, #ff6a6a, #ff8a3d);
+	--box-shadow: 0 8px 24px rgba(255, 106, 106, 0.35);
+}

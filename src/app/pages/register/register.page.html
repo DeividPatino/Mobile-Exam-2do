@@ -1,14 +1,9 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title *ngIf="step === 1">Mi Información</ion-title>
-    <ion-title *ngIf="step === 2">Genero</ion-title>
-    <ion-title *ngIf="step === 3">Fecha de Nacimiento</ion-title>
-    <ion-title *ngIf="step === 4">Pasiones</ion-title>
-    <ion-title *ngIf="step === 5">Cargar Fotos</ion-title>
-  </ion-toolbar>
-</ion-header>
 
 <ion-content class="ion-padding">
+  <div class="page-header">
+    <h1>Crea tu cuenta</h1>
+    <p>Completa los pasos para personalizar tu perfil y encontrar mejores matches.</p>
+  </div>
   <!-- Paso 1: Información Personal -->
   <div *ngIf="step === 1">
     <form (ngSubmit)="onContinue()">

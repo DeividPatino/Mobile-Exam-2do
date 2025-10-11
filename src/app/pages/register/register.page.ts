@@ -11,7 +11,7 @@ import { AlertController } from '@ionic/angular';
   standalone: false,
 })
 export class RegisterPage implements OnInit {
-  step: number = 1; // Comenzamos en el primer paso
+  step: number = 1;
   firstName: string = '';
   lastName: string = '';
   email: string = '';
@@ -111,7 +111,6 @@ export class RegisterPage implements OnInit {
         next: async (user) => {
           console.log('Usuario registrado:', user?.email);
 
-          // Si hay archivos seleccionados, súbelos a Supabase y guarda las URLs en Firestore
           try {
             if (user && this.files && this.files.length > 0) {
               const urls = await this.supabase.uploadProfileImages(user.uid, this.files);
@@ -217,14 +216,6 @@ export class RegisterPage implements OnInit {
       } else {
         invalid.push(`${f.name} (${!isImage ? 'no es imagen' : ''}${!isImage && !isSmall ? ', ' : ''}${!isSmall ? 'excede 5MB' : ''})`);
       }
-    }
-    this.files = valid;
-    if (invalid.length > 0) {
-      this.alertCtrl.create({
-        header: 'Archivos inválidos',
-        message: `Se omitieron: ${invalid.join(', ')}`,
-        buttons: ['OK']
-      }).then(a => a.present());
     }
   }
 

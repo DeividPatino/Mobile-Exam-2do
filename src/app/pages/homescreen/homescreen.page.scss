@@ -1,0 +1,41 @@
+// Tinder-like themed Homescreen
+
+:host { display: block; }
+
+ion-content {
+	--background: linear-gradient(135deg, #fd267a 0%, #ff6036 100%);
+}
+
+ion-header, ion-toolbar {
+	--background: rgba(0, 0, 0, 0.1);
+	--ion-color-base: transparent;
+	--opacity: 0.98;
+	box-shadow: none;
+}
+
+// Ensure the floating bottom profile button has breathing room
+app-profile-button {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: env(safe-area-inset-bottom, 16px);
+	margin: 0 auto;
+	z-index: 10;
+}
+
+// Add bottom padding to content so it doesn't get hidden behind the fixed button
+ion-content::part(scroll) {
+	padding-bottom: 96px;
+}
+
+// Centered page header
+.page-header {
+	text-align: center;
+	color: #ffffff;
+	margin: 3vh auto 1vh;
+	max-width: 640px;
+	padding: 0 16px;
+	h1 { margin: 0 0 6px; font-size: 26px; font-weight: 800; }
+	p { margin: 0; opacity: 0.9; }
+}
+

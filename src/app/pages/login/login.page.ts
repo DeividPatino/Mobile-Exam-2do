@@ -21,15 +21,12 @@ export class LoginPage implements OnInit {
       next: (user) => {
         console.log('Logged in as', user?.email);
         this.loading = false;
-        // remove focus from any active element before navigation to avoid
-        // aria-hidden warnings where a hidden page still contains the focused element
-  try { (document.activeElement as HTMLElement | null)?.blur(); } catch (e) { /* ignore */ }
+  try { (document.activeElement as HTMLElement | null)?.blur(); } catch (e) { }
         this.router.navigate(['/homescreen']);
       },
       error: (err) => {
         console.error('Login error', err);
         this.loading = false;
-        // TODO: show user-friendly error with an alert/toast
       }
     });
   }

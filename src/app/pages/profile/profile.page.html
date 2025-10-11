@@ -1,10 +1,28 @@
 <ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/homescreen"></ion-back-button>
+    </ion-buttons>
     <ion-title>Perfil</ion-title>
   </ion-toolbar>
-</ion-header>
+  </ion-header>
+
 
 <ion-content class="ion-padding">
+  <!-- Avatar y cabecera -->
+  <div class="avatar-section ion-text-center">
+    <img *ngIf="userData.avatarUrl; else noAvatar" [src]="userData.avatarUrl" alt="avatar" class="avatar-img" />
+    <ng-template #noAvatar>
+      <ion-icon name="person-circle-outline" class="avatar-placeholder"></ion-icon>
+    </ng-template>
+    <div class="avatar-actions">
+      <label class="link upload-avatar">
+        Cambiar foto de perfil
+        <input type="file" accept="image/*" (change)="onMediaChange($event)" hidden />
+      </label>
+    </div>
+  </div>
+
   <ion-card>
     <ion-card-header>
       <ion-card-title>Editar Información</ion-card-title>
@@ -29,6 +47,46 @@
       <ion-button expand="block" color="success" (click)="updateProfile()">
         Guardar Cambios
       </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Pasiones -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Pasiones</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="passions">
+        <ion-chip *ngFor="let p of userData.passions" color="danger" outline>
+          <ion-label>{{ p }}</ion-label>
+          <ion-icon name="close-circle" (click)="removePassion(p)"></ion-icon>
+        </ion-chip>
+      </div>
+      <ion-item lines="none">
+        <ion-input placeholder="Agregar pasión" [(ngModel)]="newPassion"></ion-input>
+        <ion-button fill="clear" (click)="addPassion()">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Media -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Agregar media</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label position="stacked">Añadir fotos</ion-label>
+        <input type="file" accept="image/*" multiple (change)="onMediaChange($event)" />
+      </ion-item>
+
+      <div class="photos-grid">
+        <div class="photo" *ngFor="let url of userData.photos">
+          <img [src]="url" alt="foto" />
+        </div>
+      </div>
     </ion-card-content>
   </ion-card>
 </ion-content>

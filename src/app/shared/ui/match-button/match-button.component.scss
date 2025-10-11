@@ -1,0 +1,57 @@
+/* Tinder-like Match Button - shared component */
+:host {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); /* above profile button */
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+ion-footer, ion-toolbar {
+  --background: transparent;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+ion-toolbar {
+  width: 100%;
+  max-width: 520px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+}
+
+ion-button {
+  pointer-events: auto;
+  width: auto;
+  min-width: 220px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+  height: 56px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  color: #ffffff;
+
+  --background: linear-gradient(135deg, #ff7854 0%, #fd267a 100%);
+  --background-hover: linear-gradient(135deg, #ff8769 0%, #ff3e90 100%);
+  --background-activated: linear-gradient(135deg, #ff8769 0%, #ff3e90 100%);
+  --border-radius: 999px;
+  --box-shadow: 0 12px 24px rgba(253, 38, 122, 0.35), 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+ion-button::part(native) {
+  width: auto;
+  min-width: 220px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (max-width: 380px) {
+  ion-button { height: 52px; }
+}

@@ -1,0 +1,198 @@
+// Tinder-like themed Profile page
+
+:host { display: block; }
+
+ion-content {
+	--background: linear-gradient(135deg, #fd267a 0%, #ff6036 100%);
+}
+
+ion-header, ion-toolbar {
+	--background: rgba(0, 0, 0, 0.1);
+	--ion-color-base: transparent;
+	--opacity: 0.98;
+	box-shadow: none;
+}
+
+// Avatar section
+.avatar-section { margin-bottom: 16px; }
+.avatar-img {
+	width: 112px;
+	height: 112px;
+	border-radius: 24px;
+	object-fit: cover;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+	border: 2px solid rgba(255, 255, 255, 0.7);
+}
+.avatar-placeholder {
+	font-size: 112px;
+	color: rgba(255, 255, 255, 0.85);
+}
+.avatar-actions .link {
+	display: inline-block;
+	margin-top: 8px;
+	color: #ffffff;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+// Cards with glassmorphism
+ion-card {
+	background: rgba(0, 0, 0, 0.28);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-radius: 20px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+	color: #ffffff;
+}
+
+ion-card-title { color: #ffffff; }
+
+// Form items
+ion-item {
+	--background: transparent;
+	--color: #ffffff;
+	--highlight-color-focused: #ffffff;
+	margin: 12px 0;
+
+	&::part(native) {
+		background: rgba(255, 255, 255, 0.10);
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		border-radius: 14px;
+		padding-inline-start: 12px;
+		padding-inline-end: 12px;
+		min-height: 56px;
+		transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+	}
+
+	&.item-has-focus::part(native),
+	&.item-has-value::part(native) {
+		background: rgba(255, 255, 255, 0.16);
+		border-color: rgba(255, 255, 255, 0.35);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+	}
+}
+
+ion-label { color: rgba(255, 255, 255, 0.86); }
+ion-item.item-has-focus ion-label,
+ion-item.item-has-value ion-label { color: #ffffff; }
+
+ion-input { --color: #ffffff; --placeholder-color: rgba(255, 255, 255, 0.65); }
+
+// Passion chips
+.passions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+ion-chip {
+	--background: rgba(255, 255, 255, 0.12);
+	--color: #ffffff;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 999px;
+	backdrop-filter: blur(8px);
+}
+
+// File input styled button inside label.link
+label.link {
+	cursor: pointer;
+	color: #ffffff;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+// Photos grid
+.photos-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-top: 12px;
+}
+.photo img {
+	width: 100%;
+	aspect-ratio: 1/1;
+	object-fit: cover;
+	border-radius: 14px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+// Buttons
+ion-button {
+	--background: linear-gradient(135deg, #ff7854 0%, #fd267a 100%);
+	--background-hover: linear-gradient(135deg, #ff8769 0%, #ff3e90 100%);
+	--background-activated: linear-gradient(135deg, #ff8769 0%, #ff3e90 100%);
+	--border-radius: 999px;
+	--box-shadow: 0 12px 24px rgba(253, 38, 122, 0.35), 0 4px 10px rgba(0, 0, 0, 0.15);
+	height: 52px;
+	font-weight: 800;
+	letter-spacing: 0.3px;
+	text-transform: none;
+}
+
+// Native file input in media card
+input[type="file"] {
+	width: 100%;
+	color: #ffffff;
+	padding: 10px 4px;
+	&::file-selector-button {
+		background: linear-gradient(135deg, #ff7854 0%, #fd267a 100%);
+		border: none;
+		color: #fff;
+		padding: 10px 14px;
+		border-radius: 999px;
+		cursor: pointer;
+		box-shadow: 0 8px 18px rgba(253, 38, 122, 0.35);
+	}
+}
+
+// Small screens
+@media (max-width: 380px) {
+	.avatar-img { width: 96px; height: 96px; }
+	ion-button { height: 48px; }
+}
+
+.avatar-section {
+	margin-bottom: 16px;
+}
+.avatar-img {
+	width: 96px;
+	height: 96px;
+	border-radius: 16px;
+	object-fit: cover;
+}
+.avatar-placeholder {
+	font-size: 96px;
+	color: var(--ion-color-medium);
+}
+.avatar-actions .link {
+	display: inline-block;
+	margin-top: 8px;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.passions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.photos-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-top: 12px;
+}
+.photo img {
+	width: 100%;
+	aspect-ratio: 1/1;
+	object-fit: cover;
+	border-radius: 8px;
+}
+.photo-actions {
+	display: flex;
+	justify-content: space-between;
+	gap: 6px;
+	margin-top: 6px;
+}

@@ -1,8 +1,14 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Discover</ion-title>
-  </ion-toolbar>
+
 </ion-header>
 
-<!-- 🔹 Botón inferior (reutilizable desde SharedModule) -->
-<app-profile-button (clickProfile)="goToProfile()"></app-profile-button>
+<ion-content>
+  <div class="page-header">
+    <h1>Descubre perfiles</h1>
+    <p>Explora, haz match y chatea. Usa los botones inferiores para acceder.</p>
+  </div>
+
+  <app-profile-button (clickProfile)="goToProfile()"></app-profile-button>
+  <app-match-button (clickMatch)="openMatch()"></app-match-button>
+  <app-chat-button (clickChat)="openChat()"></app-chat-button>
+</ion-content>
