@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title *ngIf="step === 1">Mi Información</ion-title>
+    <ion-title *ngIf="step === 2">Genero</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Paso 1: Información Personal -->
+  <div *ngIf="step === 1">
+    <form (ngSubmit)="onContinue()">
+      <ion-item>
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input type="text" name="firstName" [(ngModel)]="firstName" required></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Apellido</ion-label>
+        <ion-input type="text" name="lastName" [(ngModel)]="lastName" required></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Correo</ion-label>
+        <ion-input type="email" name="email" [(ngModel)]="email" required></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input type="password" name="password" [(ngModel)]="password" required></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">País</ion-label>
+        <ion-input type="text" name="country" [(ngModel)]="country" required></ion-input>
+      </ion-item>
+      <ion-button expand="full" type="submit" [disabled]="!isInfoValid()">
+        Continuar
+      </ion-button>
+    </form>
+  </div>
+
+  <!-- Paso 2: Selección de Género -->
+  <div *ngIf="step === 2">
+    <ion-radio-group [(ngModel)]="gender">
+      <ion-item>
+        <ion-label>Femenino</ion-label>
+        <ion-radio slot="start" value="woman"></ion-radio>
+      </ion-item>
+      <ion-item>
+        <ion-label>Masculino</ion-label>
+        <ion-radio slot="start" value="man"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+
+    <ion-item>
+      <ion-label>Mostrar mi genero en el perfil</ion-label>
+      <ion-checkbox [(ngModel)]="showGenderOnProfile"></ion-checkbox>
+    </ion-item>
+
+    <ion-button expand="full" (click)="onContinue()">
+      Continuar
+    </ion-button>
+  </div>
+</ion-content>

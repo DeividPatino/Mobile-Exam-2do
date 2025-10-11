@@ -1,0 +1,7 @@
+{
+  "name": "TinderAPP",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
