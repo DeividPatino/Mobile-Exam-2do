@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { SupabaseService } from '../../services/supabase.service';
 import { AlertController } from '@ionic/angular';
 
 @Component({
@@ -18,19 +19,10 @@ export class RegisterPage implements OnInit {
   country: string = '';
   gender: string = '';
   showGenderOnProfile: boolean = false;
-
-  // Fecha de nacimiento
   birthdate: string | null = null;
-
-  // Pasiones seleccionadas
   selectedPassions: string[] = [];
-
-  // Archivos cargados
   files: File[] = [];
-
-  // Variable para validación de edad
   isAgeValid: boolean = false;
-  // Variable para validar formato YYYY-MM-DD
   isBirthdateFormatValid: boolean = true;
 
   loading: boolean = false;
@@ -38,17 +30,15 @@ export class RegisterPage implements OnInit {
   constructor(
     private authService: AuthService, 
     private router: Router, 
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private supabase: SupabaseService
   ) { }
 
   isInfoValid() {
-    // Validar que los campos obligatorios estén completos
     return !!(this.firstName && this.lastName && this.email && this.password && this.country);
   }
 
-  // Función para continuar al siguiente paso
   onContinue() {
-    // Si estamos en el paso 1, validamos la información antes de avanzar
     if (this.step === 1) {
       if (!this.isInfoValid()) {
         return;
@@ -57,10 +47,8 @@ export class RegisterPage implements OnInit {
       return;
     }
 
-    // Paso 2,3,4: manejo especial para el paso 3 (fecha/edad)
     if (this.step >= 2 && this.step < 5) {
       if (this.step === 3) {
-        // validar formato y edad al hacer click
         this.validateAge();
         if (!this.isBirthdateFormatValid) {
           this.alertCtrl.create({ header: 'Formato inválido', message: 'La fecha debe tener el formato YYYY-MM-DD.', buttons: ['OK'] }).then(a => a.present());
@@ -70,16 +58,13 @@ export class RegisterPage implements OnInit {
           this.alertCtrl.create({ header: 'Edad insuficiente', message: 'Debes tener al menos 18 años para continuar.', buttons: ['OK'] }).then(a => a.present());
           return;
         }
-        // si todo OK, avanzar
         this.step++;
         return;
       }
-      // para pasos 2 y 4 simplemente avanzamos
       this.step++;
       return;
     }
 
-    // Paso 5: Finalizar registro
     if (this.step === 5) {
       console.log('Registration Complete:');
       console.log('First Name:', this.firstName);
@@ -93,7 +78,6 @@ export class RegisterPage implements OnInit {
       console.log('Selected Passions:', this.selectedPassions);
       console.log('Uploaded Files:', this.files);
 
-      // Crear objeto de perfil para enviar al backend
       const profile = {
         firstName: this.firstName,
         lastName: this.lastName,
@@ -104,7 +88,6 @@ export class RegisterPage implements OnInit {
         passions: this.selectedPassions
       };
 
-      // Validaciones adicionales del lado del cliente
       if (!this.email || !this.password) {
         this.alertCtrl.create({
           header: 'Error',
@@ -123,11 +106,29 @@ export class RegisterPage implements OnInit {
         return;
       }
 
-      // Registrar usuario en Firebase
       this.loading = true;
       this.authService.register(this.email, this.password, profile).subscribe({
         next: async (user) => {
           console.log('Usuario registrado:', user?.email);
+
+          // Si hay archivos seleccionados, súbelos a Supabase y guarda las URLs en Firestore
+          try {
+            if (user && this.files && this.files.length > 0) {
+              const urls = await this.supabase.uploadProfileImages(user.uid, this.files);
+              await this.authService.updateUserProfile(user.uid, {
+                photos: urls,
+                avatarUrl: urls[0] || null,
+              });
+            }
+          } catch (uploadErr) {
+            console.error('Error subiendo imágenes a Supabase', uploadErr);
+            await this.alertCtrl.create({
+              header: 'Aviso',
+              message: 'Tu cuenta se creó, pero hubo un problema subiendo tus fotos. Puedes agregarlas más tarde desde tu perfil.',
+              buttons: ['OK']
+            }).then(a => a.present());
+          }
+
           this.loading = false;
           await this.alertCtrl.create({
             header: 'Registro completo',
@@ -149,17 +150,14 @@ export class RegisterPage implements OnInit {
       });
     }
   }
-
-  // Validar la edad (al terminar de escribir la fecha de nacimiento)
+  
   validateAge() {
-    // Si no hay fecha, no permitir continuar
     if (!this.birthdate) {
       this.isAgeValid = false;
       this.isBirthdateFormatValid = true;
       return;
     }
 
-    // Validar formato YYYY-MM-DD
     const re = /^\d{4}-\d{2}-\d{2}$/;
     if (!re.test(this.birthdate)) {
       this.isBirthdateFormatValid = false;
@@ -167,38 +165,32 @@ export class RegisterPage implements OnInit {
       return;
     }
 
-    // Formato correcto, comprobar que la fecha es válida
     this.isBirthdateFormatValid = true;
     const parts = this.birthdate.split('-').map(p => parseInt(p, 10));
     const year = parts[0];
     const month = parts[1];
     const day = parts[2];
 
-    // Comprobar rangos básicos
     if (month < 1 || month > 12 || day < 1 || day > 31) {
       this.isAgeValid = false;
       return;
     }
 
     const birthDate = new Date(year, month - 1, day);
-    // Fecha inválida (por ejemplo 2023-02-30)
     if (isNaN(birthDate.getTime()) || birthDate.getFullYear() !== year || birthDate.getMonth() !== month - 1 || birthDate.getDate() !== day) {
       this.isAgeValid = false;
       return;
     }
 
     const age = this.calculateAge(birthDate);
-    // Si la edad es menor de 18, bloquear el avance
     this.isAgeValid = age >= 18;
   }
 
-  // Función para calcular la edad en base a la fecha de nacimiento
   calculateAge(birthDate: Date): number {
     const currentDate = new Date();
     let age = currentDate.getFullYear() - birthDate.getFullYear();
     const m = currentDate.getMonth() - birthDate.getMonth();
 
-    // Si el cumpleaños no ha pasado aún este año, resta 1 a la edad
     if (m < 0 || (m === 0 && currentDate.getDate() < birthDate.getDate())) {
       age--;
     }
@@ -206,18 +198,36 @@ export class RegisterPage implements OnInit {
     return age;
   }
 
-  // Manejar el evento de cambio de archivo
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
     if (!input || !input.files) {
       this.files = [];
       return;
     }
-    this.files = Array.from(input.files);
-    // opcional: procesar los archivos (ej., previsualizar o subir)
+    const MAX_MB = 5;
+    const maxBytes = MAX_MB * 1024 * 1024;
+    const selected = Array.from(input.files);
+    const invalid: string[] = [];
+    const valid: File[] = [];
+    for (const f of selected) {
+      const isImage = f.type.startsWith('image/');
+      const isSmall = f.size <= maxBytes;
+      if (isImage && isSmall) {
+        valid.push(f);
+      } else {
+        invalid.push(`${f.name} (${!isImage ? 'no es imagen' : ''}${!isImage && !isSmall ? ', ' : ''}${!isSmall ? 'excede 5MB' : ''})`);
+      }
+    }
+    this.files = valid;
+    if (invalid.length > 0) {
+      this.alertCtrl.create({
+        header: 'Archivos inválidos',
+        message: `Se omitieron: ${invalid.join(', ')}`,
+        buttons: ['OK']
+      }).then(a => a.present());
+    }
   }
 
   ngOnInit() {
-    // Se ejecuta al inicializar el componente
   }
 }

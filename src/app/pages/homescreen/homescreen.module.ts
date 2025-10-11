@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 
 import { HomescreenPageRoutingModule } from './homescreen-routing.module';
+import { SharedModule } from '../../shared/shared.module';
 
 import { HomescreenPage } from './homescreen.page';
 
@@ -13,7 +14,8 @@ import { HomescreenPage } from './homescreen.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    HomescreenPageRoutingModule
+    HomescreenPageRoutingModule,
+    SharedModule
   ],
   declarations: [HomescreenPage]
 })

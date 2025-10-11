@@ -92,9 +92,9 @@
 
 <!-- Paso 5: Cargar fotos -->
 <div *ngIf="step === 5">
-  <ion-item>
-    <ion-label>Cargar imágenes</ion-label>
-    <ion-input type="file" (change)="onFileChange($event)" multiple></ion-input>
+  <ion-item lines="full">
+    <ion-label position="stacked">Cargar imágenes</ion-label>
+    <input type="file" (change)="onFileChange($event)" multiple accept="image/*" />
   </ion-item>
   <ion-button expand="full" (click)="onContinue()">
     Finalizar

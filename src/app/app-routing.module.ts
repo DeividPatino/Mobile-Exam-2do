@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from './core/guards/auth.guard';
 
 const routes: Routes = [
   {
@@ -21,19 +22,22 @@ const routes: Routes = [
   },
   {
     path: 'homescreen',
-    loadChildren: () => import('./pages/homescreen/homescreen.module').then( m => m.HomescreenPageModule)
-  },
-  {
-    path: 'matches',
-    loadChildren: () => import('./pages/matches/matches.module').then( m => m.MatchesPageModule)
+    loadChildren: () => import('./pages/homescreen/homescreen.module').then( m => m.HomescreenPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'chat',
-    loadChildren: () => import('./pages/chat/chat.module').then( m => m.ChatPageModule)
+    loadChildren: () => import('./pages/chat/chat.module').then( m => m.ChatPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'profile',
-    loadChildren: () => import('./pages/profile/profile.module').then( m => m.ProfilePageModule)
+    loadChildren: () => import('./pages/profile/profile.module').then( m => m.ProfilePageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'match',
+    loadChildren: () => import('./pages/match/match.module').then( m => m.MatchPageModule)
   },
 ];
 
