@@ -8,6 +8,26 @@
     <p>Explora, haz match y chatea. Usa los botones inferiores para acceder.</p>
   </div>
 
+  <!-- Carrusel de cartas de perfiles -->
+  <div class="profile-carousel" *ngIf="profiles.length > 0">
+    <button class="arrow left" (click)="prevProfile()" [disabled]="currentProfileIndex === 0">&#8592;</button>
+    <div class="profile-card">
+      <img [src]="currentProfile.photoUrl || 'https://ui-avatars.com/api/?name=' + currentProfile.name" alt="Foto de {{currentProfile.name}}" class="profile-photo" />
+      <div class="profile-info">
+        <div class="profile-name">{{ currentProfile.name }}</div>
+        <div class="profile-age">{{ currentProfile.age }} años</div>
+      </div>
+    </div>
+    <button class="arrow right" (click)="nextProfile()" [disabled]="currentProfileIndex === profiles.length - 1">&#8594;</button>
+  </div>
+  <div class="profile-carousel" *ngIf="profiles.length === 0">
+    <div class="profile-card">
+      <div class="profile-info">
+        <div class="profile-name">No hay usuarios registrados aún.</div>
+      </div>
+    </div>
+  </div>
+
   <app-profile-button (clickProfile)="goToProfile()"></app-profile-button>
   <app-match-button (clickMatch)="openMatch()"></app-match-button>
   <app-chat-button (clickChat)="openChat()"></app-chat-button>

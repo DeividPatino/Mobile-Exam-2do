@@ -37,7 +37,13 @@ public class ChatActivity extends AppCompatActivity {
     if (chatId == null && auth.getCurrentUser()!=null) {
       String myId = auth.getCurrentUser().getUid();
       peerId = getIntent().getStringExtra("peerId");
-      chatId = myId.compareTo(peerId) < 0 ? myId + "_" + peerId : peerId + "_" + myId;
+      if (peerId != null && !peerId.isEmpty()) {
+        chatId = myId.compareTo(peerId) < 0 ? myId + "_" + peerId : peerId + "_" + myId;
+      }
+    }
+    // Fallback demo chatId to avoid crashes if no parameters provided
+    if (chatId == null || chatId.isEmpty()) {
+      chatId = "demo";
     }
     list = findViewById(R.id.recycler);
     input = findViewById(R.id.inputMsg);

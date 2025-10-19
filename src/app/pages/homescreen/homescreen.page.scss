@@ -39,3 +39,74 @@ ion-content::part(scroll) {
 	p { margin: 0; opacity: 0.9; }
 }
 
+
+// Carrusel de cartas de perfiles
+.profile-carousel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 24px auto 0;
+	max-width: 340px;
+	position: relative;
+	z-index: 2;
+}
+.profile-card {
+	background: rgba(255,255,255,0.18);
+	border-radius: 22px;
+	box-shadow: 0 6px 32px 0 rgba(0,0,0,0.18);
+	padding: 20px 18px 16px 18px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 220px;
+	max-width: 260px;
+	min-height: 260px;
+	margin: 0 12px;
+	backdrop-filter: blur(8px);
+}
+.profile-photo {
+	width: 110px;
+	height: 110px;
+	border-radius: 50%;
+	object-fit: cover;
+	margin-bottom: 16px;
+	border: 4px solid #fff3;
+	box-shadow: 0 2px 12px #fd267a44;
+}
+.profile-info {
+	text-align: center;
+}
+.profile-name {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #fff;
+	margin-bottom: 4px;
+	text-shadow: 0 1px 6px #fd267a55;
+}
+.profile-age {
+	font-size: 1.1rem;
+	color: #fff;
+	opacity: 0.92;
+}
+.arrow {
+	background: linear-gradient(135deg, #fd267a 0%, #ff6036 100%);
+	color: #fff;
+	border: none;
+	border-radius: 50%;
+	width: 38px;
+	height: 38px;
+	font-size: 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 8px #fd267a33;
+	cursor: pointer;
+	margin: 0 4px;
+	transition: filter 0.2s;
+}
+.arrow:disabled {
+	filter: grayscale(0.7) brightness(0.8);
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+

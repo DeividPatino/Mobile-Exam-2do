@@ -1,10 +1,12 @@
 package io.ionic.starter.plugins;
 
 import android.content.Intent;
+import android.app.Activity;
+import android.content.Context;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.annotation.CapacitorPlugin;
-import com.getcapacitor.annotation.PluginMethod;
+import com.getcapacitor.PluginMethod;
 import io.ionic.starter.chat.ChatActivity;
 import io.ionic.starter.match.MatchActivity;
 
@@ -13,9 +15,15 @@ public class MatchViewPlugin extends Plugin {
 
   @PluginMethod
   public void open(PluginCall call) {
-    Intent i = new Intent(getContext(), MatchActivity.class);
-    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    getContext().startActivity(i);
+    Activity activity = getActivity();
+    Context ctx = getContext();
+    Intent i = new Intent(activity != null ? activity : ctx, MatchActivity.class);
+    if (activity != null) {
+      activity.startActivity(i);
+    } else {
+      i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      ctx.startActivity(i);
+    }
     call.resolve();
   }
 
@@ -24,12 +32,19 @@ public class MatchViewPlugin extends Plugin {
     String peerId = call.getString("peerId", "");
     String peerName = call.getString("peerName", "");
     String peerAvatarUrl = call.getString("peerAvatarUrl", "");
-    Intent i = new Intent(getContext(), ChatActivity.class);
+    Activity activity = getActivity();
+    Context ctx = getContext();
+    Intent i = new Intent(activity != null ? activity : ctx, ChatActivity.class);
     i.putExtra("peerId", peerId);
     i.putExtra("peerName", peerName);
     i.putExtra("peerAvatarUrl", peerAvatarUrl);
-    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    getContext().startActivity(i);
+    if (activity != null) {
+      activity.startActivity(i);
+    } else {
+      i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      ctx.startActivity(i);
+    }
+
     call.resolve();
   }
 }

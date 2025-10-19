@@ -6,7 +6,7 @@
   z-index: 1000;
   display: flex;
   justify-content: center;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 ion-footer, ion-toolbar {
@@ -14,6 +14,7 @@ ion-footer, ion-toolbar {
   background: transparent;
   box-shadow: none;
   border: none;
+  pointer-events: auto;
 }
 
 ion-toolbar {
